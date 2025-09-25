@@ -1,0 +1,385 @@
+/* Reset e estilo base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+body {
+    /* Fundo mais escuro, com um toque rústico */
+    background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+    color: #f0f0f0; /* Texto claro padrão */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Container principal */
+.chat-container {
+    background: #2f2f2f; /* Fundo do chat um pouco mais claro que o body */
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+    padding: 25px;
+    width: 90%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Título */
+h1 {
+    color: #e60000; /* Vermelho vibrante para o título */
+    font-size: 2.2em;
+    font-weight: 700;
+    text-align: center;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+    letter-spacing: 0.05em;
+}
+
+/* Botão de alternar tema */
+.theme-button {
+    background: none;
+    border: none;
+    font-size: 1.6em;
+    cursor: pointer;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: #ffffff; /* Ícone branco */
+    transition: transform 0.3s;
+}
+.theme-button:hover {
+    transform: scale(1.2);
+    color: #e60000; /* Vermelho no hover */
+}
+
+/* Área de mensagens */
+.conversation-display {
+    background: #212121; /* Fundo mais escuro para a conversa */
+    border-radius: 12px;
+    padding: 15px;
+    height: 400px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: #555 transparent;
+}
+.conversation-display::-webkit-scrollbar {
+    width: 6px;
+}
+.conversation-display::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 10px;
+}
+.conversation-display::-webkit-scrollbar-track {
+    background: #212121; /* Fundo da barra de rolagem */
+}
+
+
+/* Mensagens */
+.message {
+    padding: 12px 16px;
+    border-radius: 18px;
+    max-width: 75%;
+    font-size: 0.98em;
+    animation: slideIn 0.3s ease-in-out;
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Espaço maior para o ícone */
+    color: #fff; /* Texto branco nas mensagens */
+}
+
+.bot-message {
+    background: #e60000; /* Vermelho para o bot */
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+}
+.user-message {
+    background: #ffffff; /* Branco para o usuário */
+    color: #1a1a1a; /* Texto escuro na mensagem do usuário */
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+
+/* Ícones */
+.bot-message::before {
+    content: "🐴"; /* Ícone de cavalo */
+    font-size: 1.2em;
+}
+.user-message::before {
+    content: "🧉"; /* Ícone de chimarrão */
+    font-size: 1.2em;
+}
+
+/* Animação de digitação */
+.typing {
+    font-style: italic;
+    color: #aaa;
+    margin: 5px 0;
+    animation: blink 1s infinite;
+}
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* Botões */
+.choices-area {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+}
+
+.choice-button, .action-button {
+    background: #4a4a4a; /* Cinza escuro para botões normais */
+    color: #f0f0f0;
+    border: 1px solid #666; /* Borda sutil */
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s, border-color 0.3s;
+    font-size: 1em;
+    font-weight: 600;
+}
+
+.choice-button:hover {
+    background: #606060;
+    transform: translateY(-3px);
+    border-color: #e60000; /* Borda vermelha no hover */
+}
+.action-button {
+    background: #e60000; /* Vermelho para botões de ação */
+    border-color: #e60000;
+}
+.action-button:hover {
+    background: #b30000; /* Vermelho mais escuro no hover */
+    border-color: #b30000;
+}
+
+/* Cards de danças */
+.products-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.product-card {
+    background: #2f2f2f;
+    border: 1px solid #666;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    color: #f0f0f0;
+    width: 150px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    animation: fadeIn 0.5s ease;
+    overflow: hidden; /* Garante que a imagem não vaze */
+}
+
+.product-card img {
+    width: 100%;
+    height: 100px; /* Altura fixa para danças */
+    object-fit: cover;
+    border-radius: 8px;
+    filter: grayscale(80%); /* Efeito P&B */
+    transition: filter 0.3s ease, transform 0.3s ease;
+}
+.product-card img:hover {
+    filter: grayscale(0%); /* Remove P&B no hover */
+    transform: scale(1.05);
+}
+
+.product-card h3 {
+    font-size: 1.05em;
+    margin: 5px 0 0;
+    color: #ffffff; /* Título da dança em branco */
+    font-weight: 600;
+}
+
+.product-card button {
+    background: #e60000; /* Vermelho para o botão do card */
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.3s;
+    font-size: 0.9em;
+}
+
+.product-card button:hover {
+    background: #b30000;
+}
+
+/* A imagem principal do nó não está em um card, mas pode ter um estilo de filtro */
+.bot-image-container img {
+    filter: grayscale(80%);
+    transition: filter 0.3s ease;
+}
+/* Efeito de hover é controlado no JS para a imagem do nó, mas o filtro de tema inicial está aqui. */
+
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #2f2f2f;
+    color: #f0f0f0;
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+    width: 85%;
+    max-width: 450px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Animações */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+@keyframes slideIn {
+    from {opacity: 0; transform: translateX(-10px);}
+    to {opacity: 1; transform: translateX(0);}
+}
+
+
+/* Tema Claro (White-Red-Green para contraste) */
+body.light-mode {
+    background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+    color: #333;
+}
+body.light-mode .chat-container {
+    background: #ffffff;
+    color: #333;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+body.light-mode h1 {
+    color: #008000; /* Verde para o título no light mode */
+}
+body.light-mode .theme-button {
+    color: #008000; /* Verde no light mode */
+}
+body.light-mode .theme-button:hover {
+    color: #e60000; /* Vermelho no hover */
+}
+body.light-mode .conversation-display {
+    background: #f8f8f8;
+}
+body.light-mode .bot-message {
+    background: #008000; /* Verde para o bot no light mode */
+    color: #fff;
+}
+body.light-mode .user-message {
+    background: #e0e0e0; /* Cinza claro para o usuário no light mode */
+    color: #333; /* Texto escuro */
+}
+/* Remove ícones na mensagem do usuário no light mode para simplificar o design */
+body.light-mode .user-message::before {
+    content: none;
+}
+body.light-mode .choice-button, body.light-mode .action-button {
+    background: #e0e0e0;
+    color: #333;
+    border-color: #ccc;
+}
+body.light-mode .choice-button:hover {
+    background: #d0d0d0;
+    border-color: #008000; /* Borda verde no hover */
+}
+body.light-mode .action-button {
+    background: #e60000; /* Vermelho */
+    border-color: #e60000;
+    color: #fff;
+}
+body.light-mode .action-button:hover {
+    background: #b30000;
+    border-color: #b30000;
+}
+body.light-mode .product-card {
+    background: #ffffff;
+    border-color: #ccc;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+body.light-mode .product-card img {
+    filter: grayscale(0%); /* Imagens coloridas no light mode */
+}
+body.light-mode .product-card h3 {
+    color: #333;
+}
+body.light-mode .product-card button {
+    background: #008000; /* Verde para o botão do card */
+}
+body.light-mode .product-card button:hover {
+    background: #006400;
+}
+body.light-mode .modal-content {
+    background: #ffffff;
+    color: #333;
+}
+body.light-mode .typing {
+    color: #666;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    .chat-container {
+        padding: 15px;
+        gap: 15px;
+    }
+    h1 {
+        font-size: 1.8em;
+    }
+    .conversation-display {
+        height: 280px;
+        padding: 10px;
+    }
+    .message {
+        padding: 10px 14px;
+        font-size: 0.9em;
+    }
+    .choice-button, .action-button {
+        width: 100%;
+        padding: 10px 15px;
+        font-size: 0.9em;
+    }
+    .product-card {
+        width: 48%; /* Ajuste para duas colunas em telas pequenas */
+        gap: 6px;
+        padding: 8px;
+    }
+    .product-card img {
+        height: 70px;
+    }
+    .product-card h3 {
+        font-size: 0.9em;
+    }
+    .product-card button {
+        padding: 6px 10px;
+        font-size: 0.8em;
+    }
+}
